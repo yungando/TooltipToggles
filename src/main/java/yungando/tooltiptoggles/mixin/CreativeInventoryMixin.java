@@ -7,16 +7,20 @@ import org.spongepowered.asm.mixin.injection.At;
 import yungando.tooltiptoggles.TooltipToggles;
 
 import java.util.List;
+import java.util.Set;
+import java.util.function.Consumer;
 
 @Mixin(CreativeModeInventoryScreen.class)
 public class CreativeInventoryMixin {
-  @WrapWithCondition(method = "getTooltipFromContainerItem", at = @At(value = "INVOKE", target = "Ljava/util/List;add(ILjava/lang/Object;)V"))
+  // private final SlotWidget.TooltipProvider tooltipProvider = (slot, item) -> { }
+  @WrapWithCondition(method = "lambda$new$4", at = @At(value = "INVOKE", target = "Ljava/util/List;add(ILjava/lang/Object;)V"))
   private boolean TooltipToggles$hideCreativeCategories(List<?> instance, int i, Object e) {
     return !TooltipToggles.config.hideCreativeCategories();
   }
 
-  @WrapWithCondition(method = "lambda$getTooltipFromContainerItem$0", at = @At(value = "INVOKE", target = "Ljava/util/List;add(ILjava/lang/Object;)V"))
-  private static boolean TooltipToggles$hideCreativeTags(List<?> instance, int i, Object e) {
+  // this.visibleTags.forEach(tag -> { })
+  @WrapWithCondition(method = "lambda$new$4", at = @At(value = "INVOKE", target = "Ljava/util/Set;forEach(Ljava/util/function/Consumer;)V"))
+  private static boolean TooltipToggles$hideCreativeTags(Set<?> instance, Consumer<?> consumer) {
     return !TooltipToggles.config.hideCreativeTags();
   }
 }
